@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Rathore — SEO Executive & Technical SEO Specialist</title>
+<meta name="description" content="Shubham Rathore is an SEO Executive helping SaaS, Healthcare, Education and Real Estate businesses turn organic search into predictable growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0F172A;
+  --ink-soft:#16213d;
+  --blue:#2563EB;
+  --cyan:#38BDF8;
+  --white:#FFFFFF;
+  --slate:#94A3B8;
+  --slate-dark:#64748B;
+  --paper:#F8FAFC;
+  --line:#E2E8F0;
+  --line-dark:rgba(255,255,255,0.1);
+  --font-display:'Inter',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:14px;
+  --shadow-lg:0 30px 60px -15px rgba(15,23,42,0.25);
+  --shadow-sm:0 4px 14px rgba(15,23,42,0.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:'';
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 0 3px rgba(56,189,248,0.18);
+}
+.eyebrow.on-light{color:var(--blue);}
+.eyebrow.on-dark{color:var(--cyan);}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;letter-spacing:-0.02em;line-height:1.08;}
+.section-head{max-width:680px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(28px,3.4vw,42px);margin-top:14px;}
+.section-head p{color:var(--slate-dark);font-size:17px;margin-top:16px;max-width:560px;}
+.section-head.on-dark p{color:var(--slate);}
+
+.mono{font-family:var(--font-mono);}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 26px;border-radius:10px;
+  font-weight:600;font-size:15px;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, color .25s, border-color .25s;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--blue);color:var(--white);
+  box-shadow:0 10px 24px -8px rgba(37,99,235,0.55);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(37,99,235,0.65);}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:1.5px solid var(--line);
+}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+.btn-ghost.on-dark{color:var(--white);border-color:rgba(255,255,255,0.25);}
+.btn-ghost.on-dark:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.06);}
+.btn svg{width:16px;height:16px;}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  background:rgba(15,23,42,0.72);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  transition:padding .3s;
+}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:0 32px;}
+.logo{
+  font-family:var(--font-mono);font-weight:700;font-size:17px;color:var(--white);
+  display:flex;align-items:center;gap:9px;
+}
+.logo .dot{width:9px;height:9px;border-radius:3px;background:var(--cyan);}
+.nav-links{display:flex;gap:34px;align-items:center;}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--slate);transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{display:flex;gap:12px;align-items:center;}
+.nav-cta .btn{padding:10px 20px;font-size:14px;}
+.menu-toggle{display:none;background:none;border:none;color:var(--white);}
+@media(max-width:880px){
+  .nav-links{display:none;}
+  .nav-cta .btn-ghost{display:none;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  background:radial-gradient(120% 100% at 50% -10%, #1a2547 0%, var(--ink) 55%, #060a17 100%);
+  color:var(--white);
+  padding:168px 0 120px;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, black 10%, transparent 70%);
+  pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:900px;height:600px;
+  background:radial-gradient(circle, rgba(37,99,235,0.35), transparent 65%);
+  pointer-events:none;
+  filter:blur(10px);
+}
+.hero-inner{position:relative;z-index:2;text-align:center;}
+.hero .eyebrow{justify-content:center;margin-bottom:22px;}
+.hero h1{
+  font-size:clamp(34px,5.2vw,64px);
+  max-width:920px;margin:0 auto;
+  letter-spacing:-0.025em;
+}
+.hero h1 .grad{
+  background:linear-gradient(95deg,var(--cyan),var(--blue) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  max-width:640px;margin:24px auto 0;
+  color:var(--slate);font-size:17.5px;line-height:1.7;
+}
+.hero-ctas{display:flex;gap:16px;justify-content:center;margin-top:38px;flex-wrap:wrap;}
+
+/* trust badges */
+.trust-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:920px;margin:64px auto 0;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:36px;
+}
+.trust-item{text-align:center;border-right:1px solid rgba(255,255,255,0.08);}
+.trust-item:last-child{border-right:none;}
+.trust-item .num{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(22px,2.6vw,30px);
+  color:var(--white);
+}
+.trust-item .num span{color:var(--cyan);}
+.trust-item .label{font-size:13px;color:var(--slate);margin-top:6px;letter-spacing:0.01em;}
+@media(max-width:780px){
+  .trust-row{grid-template-columns:repeat(2,1fr);gap:28px 0;}
+  .trust-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:20px;}
+}
+
+/* live rank strip — signature element */
+.rank-strip{
+  max-width:920px;margin:56px auto 0;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:6px;
+  backdrop-filter:blur(10px);
+}
+.rank-strip-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 10px;
+}
+.rank-strip-head .live{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--slate);letter-spacing:0.06em;text-transform:uppercase;
+}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;position:relative;}
+.pulse-dot::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:#4ADE80;opacity:0.5;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{transform:scale(0.6);opacity:0.6;}70%{transform:scale(1.8);opacity:0;}100%{opacity:0;}}
+.rank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;}
+.rank-cell{background:rgba(8,12,28,0.55);padding:18px 20px;text-align:left;}
+.rank-cell .domain{font-family:var(--font-mono);font-size:12.5px;color:var(--slate);margin-bottom:10px;word-break:break-all;}
+.rank-cell .metric-row{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;}
+.rank-cell .metric-row .val{font-family:var(--font-mono);font-weight:700;font-size:19px;color:var(--white);}
+.rank-cell .metric-row .delta{font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:#4ADE80;}
+.rank-cell .sub{font-size:11px;color:var(--slate-dark);text-transform:uppercase;letter-spacing:0.05em;}
+.rank-cell svg{margin-top:10px;width:100%;height:32px;}
+@media(max-width:780px){.rank-grid{grid-template-columns:1fr;}}
+
+section{padding:110px 0;position:relative;}
+@media(max-width:780px){section{padding:80px 0;}}
+.bg-paper{background:var(--paper);}
+.bg-dark{background:var(--ink);color:var(--white);}
+.bg-white{background:var(--white);}
+
+/* ============ ABOUT ============ */
+.about-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:start;}
+.about-copy p{font-size:17px;color:#334155;margin-bottom:20px;max-width:540px;}
+.about-copy p:first-of-type{font-size:19px;color:var(--ink);font-weight:500;}
+.about-copy strong{color:var(--ink);font-weight:700;}
+.about-highlight{
+  margin-top:32px;padding:20px 24px;
+  border-left:3px solid var(--cyan);
+  background:linear-gradient(90deg,rgba(56,189,248,0.06),transparent);
+  font-style:normal;color:var(--ink);font-weight:500;font-size:16px;
+}
+.about-stats{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;background:var(--white);box-shadow:var(--shadow-sm);
+}
+.about-stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 26px;border-bottom:1px solid var(--line);
+}
+.about-stat:last-child{border-bottom:none;}
+.about-stat .label{font-size:14.5px;color:var(--slate-dark);}
+.about-stat .value{font-family:var(--font-mono);font-weight:700;font-size:18px;color:var(--blue);}
+.about-industries{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
+.industry-tag{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  padding:8px 14px;border-radius:8px;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);
+}
+@media(max-width:860px){.about-layout{grid-template-columns:1fr;gap:40px;}}
+
+/* ============ SKILLS ============ */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+}
+.skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent;}
+.skill-card .icon-box{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.skill-card .icon-box svg{width:21px;height:21px;color:var(--white);}
+.skill-card h3{font-size:17.5px;font-weight:700;margin-bottom:14px;}
+.skill-card ul{display:flex;flex-direction:column;gap:9px;}
+.skill-card li{
+  font-size:14px;color:var(--slate-dark);
+  padding-left:18px;position:relative;
+}
+.skill-card li::before{
+  content:'';position:absolute;left:0;top:7px;
+  width:7px;height:7px;border-radius:2px;
+  background:var(--cyan);
+}
+.skill-card.featured{
+  background:linear-gradient(160deg,var(--ink),#1a2547);
+  border-color:transparent;color:var(--white);
+}
+.skill-card.featured h3{color:var(--white);}
+.skill-card.featured li{color:var(--slate);}
+.skill-card.featured li::before{background:var(--cyan);}
+.skill-card.featured .icon-box{background:linear-gradient(135deg,var(--cyan),#7dd3fc);}
+@media(max-width:980px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:620px){.skills-grid{grid-template-columns:1fr;}}
+
+/* ============ TOOLS ============ */
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.tool-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:12px;
+  padding:22px 18px;
+  text-align:center;
+  transition:border-color .25s, background .25s, transform .25s;
+}
+.tool-card:hover{border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.05);transform:translateY(-3px);}
+.tool-card .tool-mark{
+  width:38px;height:38px;border-radius:9px;margin:0 auto 14px;
+  background:rgba(56,189,248,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--cyan);
+}
+.tool-card .name{font-size:13.5px;font-weight:600;color:var(--white);}
+@media(max-width:880px){.tools-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============ SERVICES ============ */
+.services-list{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.service-row{
+  display:grid;grid-template-columns:80px 1fr 1.4fr;
+  gap:32px;align-items:center;
+  padding:34px 0;border-bottom:1px solid var(--line);
+  transition:background .25s;
+}
+.service-row:hover{background:linear-gradient(90deg,rgba(56,189,248,0.04),transparent);}
+.service-row .num{font-family:var(--font-mono);font-size:14px;color:var(--slate);font-weight:600;}
+.service-row h3{font-size:21px;font-weight:700;}
+.service-row p{color:var(--slate-dark);font-size:15.5px;max-width:480px;}
+@media(max-width:760px){
+  .service-row{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+}
+
+/* ============ CASE STUDIES ============ */
+.case-study{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+  border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;margin-bottom:32px;
+  background:var(--white);
+}
+.case-study:last-child{margin-bottom:0;}
+.cs-content{padding:48px;}
+.cs-tag{
+  display:inline-block;font-family:var(--font-mono);font-size:11.5px;
+  font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  color:var(--blue);background:rgba(37,99,235,0.08);
+  padding:5px 12px;border-radius:6px;margin-bottom:18px;
+}
+.cs-content h3{font-size:25px;margin-bottom:6px;}
+.cs-content .industry{font-size:14px;color:var(--slate-dark);margin-bottom:24px;}
+.cs-block{margin-bottom:20px;}
+.cs-block .label{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.05em;color:var(--slate-dark);
+  margin-bottom:8px;display:block;
+}
+.cs-block p{font-size:15px;color:#334155;}
+.cs-block ul{display:flex;flex-direction:column;gap:6px;}
+.cs-block li{font-size:14.5px;color:#334155;padding-left:16px;position:relative;}
+.cs-block li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-weight:700;}
+
+.cs-results{
+  background:var(--paper);padding:48px 40px;
+  display:flex;flex-direction:column;justify-content:center;gap:22px;
+  border-left:1px solid var(--line);
+}
+.result-metric{}
+.result-metric .rm-label{
+  font-size:13px;color:var(--slate-dark);text-transform:uppercase;
+  letter-spacing:0.04em;font-family:var(--font-mono);margin-bottom:8px;
+}
+.result-metric .rm-values{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.result-metric .from{font-family:var(--font-mono);font-size:15px;color:var(--slate-dark);text-decoration:line-through;text-decoration-color:rgba(100,116,139,0.4);}
+.result-metric .arrow{color:var(--slate-dark);font-size:14px;}
+.result-metric .to{font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ink);}
+.result-metric .delta-badge{
+  font-family:var(--font-mono);font-size:13px;font-weight:700;color:#16A34A;
+  background:rgba(22,163,74,0.1);padding:3px 9px;border-radius:6px;
+}
+.result-metric svg{margin-top:10px;width:100%;height:36px;}
+.cs-final-result{
+  margin-top:6px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;
+}
+.cs-final-result .big{font-family:var(--font-mono);font-size:38px;font-weight:800;color:var(--blue);}
+.cs-final-result .small{font-size:13.5px;color:var(--slate-dark);margin-top:4px;}
+
+@media(max-width:900px){
+  .case-study{grid-template-columns:1fr;}
+  .cs-results{border-left:none;border-top:1px solid var(--line);}
+  .cs-content,.cs-results{padding:34px 28px;}
+}
+
+/* ============ WHY ============ */
+.why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:18px;overflow:hidden;}
+.why-card{background:#0b101f;padding:32px 24px;}
+.why-card .why-num{font-family:var(--font-mono);font-size:13px;color:var(--cyan);margin-bottom:16px;}
+.why-card h4{font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.3;}
+.why-card p{font-size:13.5px;color:var(--slate);line-height:1.55;}
+@media(max-width:980px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+/* ============ CONTACT ============ */
+.contact-section{
+  background:radial-gradient(120% 100% at 50% 0%, #1a2547 0%, var(--ink) 60%);
+  text-align:center;
+}
+.contact-section h2{font-size:clamp(28px,4vw,46px);max-width:680px;margin:16px auto 0;color:var(--white);}
+.contact-section .lead{color:var(--slate);font-size:17px;max-width:540px;margin:18px auto 0;}
+.contact-ctas{display:flex;gap:16px;justify-content:center;margin-top:36px;flex-wrap:wrap;}
+.contact-channels{
+  display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.1);padding-top:40px;max-width:760px;margin-left:auto;margin-right:auto;
+}
+.channel{display:flex;align-items:center;gap:12px;}
+.channel .ic{
+  width:38px;height:38px;border-radius:10px;background:rgba(56,189,248,0.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.channel .ic svg{width:18px;height:18px;color:var(--cyan);}
+.channel-text{text-align:left;}
+.channel-text .ct-label{font-size:11.5px;color:var(--slate);text-transform:uppercase;letter-spacing:0.05em;font-family:var(--font-mono);}
+.channel-text .ct-value{font-size:15px;color:var(--white);font-weight:600;}
+
+/* ============ FOOTER ============ */
+footer{background:#070b16;padding:36px 0;border-top:1px solid rgba(255,255,255,0.08);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-inner .logo{font-size:15px;}
+.footer-meta{font-size:13px;color:var(--slate-dark);font-family:var(--font-mono);}
+@media(max-width:600px){.footer-inner{flex-direction:column;text-align:center;}}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  *{scroll-behavior:auto !important;}
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;
+}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <nav>
+    <a href="#top" class="logo"><span class="dot"></span>Shubham Rathore</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#work">Case Studies</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost on-dark">Let's Talk</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow on-dark">SEO EXECUTIVE · BASED IN JAIPUR, INDIA</span>
+    <h1>Helping Businesses Turn <span class="grad">Organic Search</span> Into Predictable Growth</h1>
+    <p class="hero-sub">SEO Executive with 2+ years of experience driving measurable growth through Technical SEO, Content Optimization, Keyword Strategy, and Search Visibility improvements across SaaS, Healthcare, Education, IT Services, and Real Estate.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">View Case Studies
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost on-dark">Let's Work Together</a>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item"><div class="num"><span>2+</span></div><div class="label">Years Experience</div></div>
+      <div class="trust-item"><div class="num"><span>3+</span></div><div class="label">Industries Served</div></div>
+      <div class="trust-item"><div class="num"><span>40%+</span></div><div class="label">Traffic Growth Achieved</div></div>
+      <div class="trust-item"><div class="num"><span>6M+</span></div><div class="label">Search Impressions Managed</div></div>
+    </div>
+
+    <div class="rank-strip">
+      <div class="rank-strip-head">
+        <span class="mono" style="font-size:11.5px;color:var(--slate);letter-spacing:0.06em;text-transform:uppercase;">Search Console — Last 6 Months</span>
+        <span class="live"><span class="pulse-dot"></span>Real client data</span>
+      </div>
+      <div class="rank-grid">
+        <div class="rank-cell">
+          <div class="domain">homelead.in</div>
+          <div class="metric-row"><span class="val">1.49K</span><span class="delta">+162%</span></div>
+          <div class="sub">Clicks</div>
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,36 20,33 40,30 60,32 80,26 100,24 120,18 140,16 160,9 180,6 200,3" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="rank-cell">
+          <div class="domain">drvijayenthospital.com</div>
+          <div class="metric-row"><span class="val">471K</span><span class="delta">+779%</span></div>
+          <div class="sub">Impressions</div>
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,38 20,37 40,35 60,33 80,29 100,24 120,17 140,12 160,7 180,4 200,2" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="rank-cell">
+          <div class="domain">telepathyinfotech.com</div>
+          <div class="metric-row"><span class="val">19.4K</span><span class="delta">+119%</span></div>
+          <div class="sub">Clicks</div>
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,32 20,30 40,31 60,27 80,28 100,22 120,20 140,15 160,16 180,8 200,5" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white" id="about">
+  <div class="wrap">
+    <div class="about-layout reveal">
+      <div class="about-copy">
+        <span class="eyebrow on-light">ABOUT</span>
+        <h2 style="margin-top:14px;font-size:clamp(26px,3vw,36px);max-width:480px;">From "why isn't this page indexed" to building search strategies that compound.</h2>
+        <p>Shubham started where most technical SEO careers start: staring at a Search Console report that didn't add up, and refusing to leave it unexplained.</p>
+        <p>Two years later, that habit has turned into a craft. He's the person agencies call when a client's site has been "doing SEO" for months with nothing to show for it, and the fix turns out to be a crawl budget problem, a broken canonical tag, or content that was never built around what people actually search for.</p>
+        <p>His work spans <strong>SaaS, Healthcare, Real Estate, Education, and IT Services</strong> websites, each with a different version of the same problem: visibility that doesn't match the quality of the product behind it. Across <strong>HomeLead</strong>, <strong>Telepathy Infotech</strong>, <strong>Dr. Vijay ENT Hospital</strong>, and <strong>Assignment Expert Help</strong>, the pattern has held: fix what's broken technically, align content with real search intent, and the rankings follow.</p>
+        <p>He's equally comfortable in Screaming Frog diagnosing a crawl error and in a content brief shaping how a page should answer a search query, and increasingly, how it should answer an AI assistant too. That's what's pulled him toward <strong>AEO and GEO</strong>: as search shifts from ten blue links to AI-generated answers, the sites that win will be the ones built to be understood by machines and trusted by people, simultaneously.</p>
+        <div class="about-highlight">
+          "SEO isn't about chasing algorithms. It's about removing every reason a search engine — or an AI — has to overlook a great website."
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="about-stat"><span class="label">Experience</span><span class="value">2+ Years</span></div>
+          <div class="about-stat"><span class="label">Core Focus</span><span class="value">Technical + Content SEO</span></div>
+          <div class="about-stat"><span class="label">Avg. Traffic Lift</span><span class="value">40%–958%</span></div>
+          <div class="about-stat"><span class="label">Search Impressions Managed</span><span class="value">6M+</span></div>
+          <div class="about-stat"><span class="label">Based In</span><span class="value">Jaipur, India</span></div>
+        </div>
+        <div class="about-industries">
+          <span class="industry-tag">SaaS</span>
+          <span class="industry-tag">Healthcare</span>
+          <span class="industry-tag">Real Estate</span>
+          <span class="industry-tag">Education</span>
+          <span class="industry-tag">IT Services</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ABOUT_PLACEHOLDER -->
+<section class="bg-paper" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow on-light">CAPABILITIES</span>
+      <h2>One person, the full SEO stack.</h2>
+      <p>No hand-offs, no scope gaps. From a crawl error to a content calendar to an AI search query — it's covered.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card featured">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Technical SEO</h3>
+        <ul>
+          <li>Site Audits</li>
+          <li>Crawlability</li>
+          <li>Indexing</li>
+          <li>Core Web Vitals</li>
+          <li>Schema Markup</li>
+          <li>XML Sitemaps</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="white"><path d="M4 6h16M4 12h10M4 18h7" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>On-Page SEO</h3>
+        <ul>
+          <li>Meta Optimization</li>
+          <li>Internal Linking</li>
+          <li>Content Optimization</li>
+          <li>Search Intent Alignment</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="white"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Content & Strategy</h3>
+        <ul>
+          <li>Keyword Research</li>
+          <li>Competitor Analysis</li>
+          <li>Topic Clusters</li>
+          <li>Content Planning</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="white"><path d="M3 17l5-5 4 4 8-8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h6v6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Analytics</h3>
+        <ul>
+          <li>Google Search Console</li>
+          <li>Google Analytics 4</li>
+          <li>Google Tag Manager</li>
+          <li>SEO Reporting</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="white"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke-width="2"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z" stroke-width="2"/></svg></div>
+        <h3>Modern Search</h3>
+        <ul>
+          <li>AEO (Answer Engine Optimization)</li>
+          <li>GEO (Generative Engine Optimization)</li>
+          <li>AI Search Optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SKILLS_PLACEHOLDER -->
+<section class="bg-dark" id="tools">
+  <div class="wrap">
+    <div class="section-head on-dark reveal">
+      <span class="eyebrow on-dark">THE TOOLKIT</span>
+      <h2>The same tools behind every result on this page.</h2>
+      <p>No black boxes. Every metric in this site's case studies was pulled straight from these.</p>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tool-card"><div class="tool-mark">GSC</div><div class="name">Search Console</div></div>
+      <div class="tool-card"><div class="tool-mark">GA4</div><div class="name">Analytics 4</div></div>
+      <div class="tool-card"><div class="tool-mark">GTM</div><div class="name">Tag Manager</div></div>
+      <div class="tool-card"><div class="tool-mark">SR</div><div class="name">SEMrush</div></div>
+      <div class="tool-card"><div class="tool-mark">AH</div><div class="name">Ahrefs</div></div>
+      <div class="tool-card"><div class="tool-mark">SF</div><div class="name">Screaming Frog</div></div>
+      <div class="tool-card"><div class="tool-mark">LS</div><div class="name">Looker Studio</div></div>
+      <div class="tool-card"><div class="tool-mark">PSI</div><div class="name">PageSpeed Insights</div></div>
+    </div>
+  </div>
+</section>
+<!-- TOOLS_PLACEHOLDER -->
+<section class="bg-white" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow on-light">SERVICES</span>
+      <h2>Where to start, depending on what's broken.</h2>
+      <p>Each engagement is scoped around one outcome: more qualified traffic, found and converted.</p>
+    </div>
+    <div class="services-list reveal">
+      <div class="service-row">
+        <span class="num">01</span>
+        <h3>Technical SEO Audit</h3>
+        <p>Comprehensive website audits covering crawlability, indexing, Core Web Vitals, and technical performance issues — the foundation every other SEO effort depends on.</p>
+      </div>
+      <div class="service-row">
+        <span class="num">02</span>
+        <h3>On-Page SEO</h3>
+        <p>Optimization of metadata, content structure, internal linking, and keyword targeting so every page is built to rank for what it's actually about.</p>
+      </div>
+      <div class="service-row">
+        <span class="num">03</span>
+        <h3>SEO Strategy</h3>
+        <p>Competitor research, keyword mapping, and growth-focused content planning that turns search data into a roadmap, not just a spreadsheet.</p>
+      </div>
+      <div class="service-row">
+        <span class="num">04</span>
+        <h3>Local SEO</h3>
+        <p>Google Business Profile optimization and local search visibility improvements for businesses that win or lose customers within a few kilometers.</p>
+      </div>
+      <div class="service-row">
+        <span class="num">05</span>
+        <h3>Content Optimization</h3>
+        <p>Improving existing content to increase rankings, traffic, and search intent alignment — often the fastest path to growth on a site that already has content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SERVICES_PLACEHOLDER -->
+<section class="bg-paper" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow on-light">CASE STUDIES</span>
+      <h2>Results, pulled straight from Search Console.</h2>
+      <p>No vanity metrics. Every number below is the actual before-and-after from the client's own GSC property.</p>
+    </div>
+
+    <!-- CASE STUDY 1: HomeLead -->
+    <div class="case-study reveal">
+      <div class="cs-content">
+        <span class="cs-tag">Real Estate CRM</span>
+        <h3>HomeLead</h3>
+        <div class="industry">SaaS / PropTech</div>
+        <div class="cs-block">
+          <span class="label">The Challenge</span>
+          <p>HomeLead's site was live, functional, and almost invisible. Indexing issues kept large sections of the site out of Google entirely, organic visibility was minimal, and the keyword coverage didn't reflect what the product actually did.</p>
+        </div>
+        <div class="cs-block">
+          <span class="label">What Was Done</span>
+          <ul>
+            <li>Rebuilt and optimized the XML sitemap so crawlers could find every page that mattered</li>
+            <li>Resolved technical SEO issues blocking indexing</li>
+            <li>Restructured internal linking to route authority to priority pages</li>
+            <li>Optimized existing blog content for target keywords</li>
+            <li>Built a content plan aligned with real estate search demand</li>
+          </ul>
+        </div>
+        <div class="cs-block">
+          <span class="label">The Outcome</span>
+          <p>Within six months, HomeLead went from a site Google barely acknowledged to one generating consistent, growing organic demand — without a single rupee of paid spend behind it.</p>
+        </div>
+      </div>
+      <div class="cs-results">
+        <div class="result-metric">
+          <div class="rm-label">Clicks</div>
+          <div class="rm-values"><span class="from">568</span><span class="arrow">→</span><span class="to">1.49K</span><span class="delta-badge">+162%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,34 30,32 60,30 90,28 120,24 150,18 180,12 210,6 240,2" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Impressions</div>
+          <div class="rm-values"><span class="from">13.7K</span><span class="arrow">→</span><span class="to">145K</span><span class="delta-badge">+958%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,38 30,37 60,36 90,34 120,28 150,20 180,12 210,5 240,1" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Average Position</div>
+          <div class="rm-values"><span class="from">19.1</span><span class="arrow">→</span><span class="to">9.0</span><span class="delta-badge">+10.1 spots</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 2: Telepathy Infotech -->
+    <div class="case-study reveal">
+      <div class="cs-content">
+        <span class="cs-tag">IT Services</span>
+        <h3>Telepathy Infotech</h3>
+        <div class="industry">Software Development & IT Consulting</div>
+        <div class="cs-block">
+          <span class="label">The Challenge</span>
+          <p>Telepathy Infotech's service pages were live but underperforming for the high-intent searches that actually drive client inquiries in the IT services space.</p>
+        </div>
+        <div class="cs-block">
+          <span class="label">What Was Done</span>
+          <ul>
+            <li>Ran a keyword gap analysis against direct competitors</li>
+            <li>Rebuilt on-page elements across core service pages</li>
+            <li>Optimized individual service pages around their target queries</li>
+            <li>Strengthened internal linking between related services</li>
+            <li>Delivered a technical recommendations list to the dev team</li>
+          </ul>
+        </div>
+        <div class="cs-block">
+          <span class="label">The Outcome</span>
+          <p>A sustained, compounding climb in search visibility — not a short-term spike — with average position improving alongside both clicks and impressions, the sign of genuinely healthier rankings.</p>
+        </div>
+      </div>
+      <div class="cs-results">
+        <div class="result-metric">
+          <div class="rm-label">Clicks</div>
+          <div class="rm-values"><span class="from">8.85K</span><span class="arrow">→</span><span class="to">19.4K</span><span class="delta-badge">+119%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,30 30,32 60,28 90,29 120,22 150,20 180,15 210,16 240,4" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Impressions</div>
+          <div class="rm-values"><span class="from">3.57M</span><span class="arrow">→</span><span class="to">5.29M</span><span class="delta-badge">+48%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,32 30,18 60,30 90,32 120,28 150,16 180,30 210,22 240,8" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Average Position</div>
+          <div class="rm-values"><span class="from">10.1</span><span class="arrow">→</span><span class="to">7.8</span><span class="delta-badge">+2.3 spots</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 3: Dr Vijay ENT -->
+    <div class="case-study reveal">
+      <div class="cs-content">
+        <span class="cs-tag">Healthcare</span>
+        <h3>Dr. Vijay ENT Hospital</h3>
+        <div class="industry">Specialty Healthcare — ENT & Microtia Care</div>
+        <div class="cs-block">
+          <span class="label">The Challenge</span>
+          <p>A specialty hospital with genuine medical authority in Microtia reconstruction and ENT care, but a search footprint that didn't reflect it — the kind of gap that costs patients who needed exactly this expertise and never found it.</p>
+        </div>
+        <div class="cs-block">
+          <span class="label">What Was Done</span>
+          <ul>
+            <li>Built topic clusters around Microtia and related ENT procedures</li>
+            <li>Optimized core landing pages for procedure-specific search terms</li>
+            <li>Implemented medical schema markup for richer search appearance</li>
+            <li>Restructured internal links to reinforce topical authority</li>
+            <li>Resolved underlying technical SEO issues limiting crawl efficiency</li>
+          </ul>
+        </div>
+        <div class="cs-block">
+          <span class="label">The Outcome</span>
+          <p>The hospital's content cluster strategy turned a niche specialty into a search authority — impressions grew nearly 8x as the site became the answer to a much wider set of Microtia and ENT-related queries.</p>
+        </div>
+      </div>
+      <div class="cs-results">
+        <div class="result-metric">
+          <div class="rm-label">Clicks</div>
+          <div class="rm-values"><span class="from">1.68K</span><span class="arrow">→</span><span class="to">4.65K</span><span class="delta-badge">+177%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,36 30,34 60,32 90,30 120,24 150,18 180,11 210,5 240,1" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Impressions</div>
+          <div class="rm-values"><span class="from">53.6K</span><span class="arrow">→</span><span class="to">471K</span><span class="delta-badge">+779%</span></div>
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none"><polyline points="0,38 30,37 60,36 90,33 120,26 150,17 180,9 210,4 240,1" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="result-metric">
+          <div class="rm-label">Average Position</div>
+          <div class="rm-values"><span class="from">5.8</span><span class="arrow">→</span><span class="to">6.2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 4: Assignment Expert Help -->
+    <div class="case-study reveal">
+      <div class="cs-content">
+        <span class="cs-tag">Education</span>
+        <h3>Assignment Expert Help</h3>
+        <div class="industry">Academic Support Services</div>
+        <div class="cs-block">
+          <span class="label">The Challenge</span>
+          <p>Academic help is one of the most saturated, competitive SEO niches online. Ranking here means out-executing dozens of well-funded competitors on every fundamental.</p>
+        </div>
+        <div class="cs-block">
+          <span class="label">What Was Done</span>
+          <ul>
+            <li>Full on-page SEO pass across priority pages</li>
+            <li>Technical SEO audit to resolve crawl, indexing, and broken-link issues</li>
+            <li>Competitor analysis to find ranking gaps competitors had missed</li>
+            <li>Keyword mapping aligned to actual student search behavior</li>
+          </ul>
+        </div>
+        <div class="cs-block">
+          <span class="label">The Outcome</span>
+          <p>Sustainable organic traffic growth in a niche where most gains get fought for inch by inch — proof that disciplined fundamentals beat brute-force budgets.</p>
+        </div>
+      </div>
+      <div class="cs-results">
+        <div class="cs-final-result" style="border-top:none;padding-top:0;">
+          <div class="big">+40%</div>
+          <div class="small">Growth in Organic Traffic</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- CASESTUDIES_PLACEHOLDER -->
+<section class="bg-dark">
+  <div class="wrap">
+    <div class="section-head on-dark reveal">
+      <span class="eyebrow on-dark">WHY WORK WITH ME</span>
+      <h2>Hiring an SEO person is a bet on judgment. Here's what's behind it.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h4>Data-driven, not gut-feel</h4>
+        <p>Every recommendation traces back to Search Console, GA4, or a competitor data point — not a hunch about what "should" work.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h4>Technical depth</h4>
+        <p>Comfortable diagnosing crawl budgets, schema errors, and Core Web Vitals issues most content-only SEOs hand off to someone else.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h4>A track record, not a pitch</h4>
+        <p>958% impression growth, 162% click growth, average positions cut in half — verified, real, and shown above with the actual source.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h4>Cross-industry range</h4>
+        <p>SaaS, healthcare, education, real estate, and IT services each search differently. Strategy adapts to the industry, not the other way around.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h4>Built to work with your team</h4>
+        <p>Experienced coordinating directly with developers and content writers to ship fixes, not just flag them in a report no one opens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- WHY_PLACEHOLDER -->
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <span class="eyebrow on-dark">GET IN TOUCH</span>
+    <h2>Let's Grow Your Organic Visibility</h2>
+    <p class="lead">Whether it's a one-time technical audit or an ongoing growth partnership, the first step is the same: a conversation about what's actually happening on your site right now.</p>
+    <div class="contact-ctas">
+      <a href="mailto:shubrathore7789@gmail.com" class="btn btn-primary">Email Shubham
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/shubham-rathoree/" target="_blank" rel="noopener" class="btn btn-ghost on-dark">Connect on LinkedIn</a>
+    </div>
+    <div class="contact-channels">
+      <div class="channel">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4z" stroke-width="2"/><path d="M4 6l8 7 8-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="channel-text"><div class="ct-label">Email</div><div class="ct-value">shubrathore7789@gmail.com</div></div>
+      </div>
+      <div class="channel">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke-width="2"/></svg></div>
+        <div class="channel-text"><div class="ct-label">LinkedIn</div><div class="ct-value">in/shubham-rathoree</div></div>
+      </div>
+      <div class="channel">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 1118 0z" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke-width="2"/></svg></div>
+        <div class="channel-text"><div class="ct-label">Location</div><div class="ct-value">Jaipur, Rajasthan, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT_PLACEHOLDER -->
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#top" class="logo" style="color:var(--white);"><span class="dot"></span>Shubham Rathore</a>
+    <div class="footer-meta">SEO EXECUTIVE · JAIPUR, INDIA · © 2026</div>
+  </div>
+</footer>
+<!-- FOOTER_PLACEHOLDER -->
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>io.observe(el));
+
+// Header shrink on scroll
+const header = document.getElementById('site-header');
+let lastScroll = 0;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(y > 40){
+    header.style.padding = '12px 0';
+    header.style.background = 'rgba(15,23,42,0.92)';
+  } else {
+    header.style.padding = '18px 0';
+    header.style.background = 'rgba(15,23,42,0.72)';
+  }
+  lastScroll = y;
+});
+</script>
+</body>
+</html>
